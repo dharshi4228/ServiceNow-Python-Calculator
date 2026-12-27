@@ -1,0 +1,15 @@
+---
+- name: Calculate sum using Python
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Run the Python script
+      ansible.builtin.script:
+        cmd: "calculate.py {{ a | quote }} {{ b | quote }}"
+        executable: python3
+      register: result
+
+    - name: Show the result
+      ansible.builtin.debug:
+        msg: "{{ result.stdout }}"
